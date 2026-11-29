@@ -379,6 +379,54 @@ function trackLatestOrder() {
        alert("No recent order found. Please place an order first.");
    }
 }
+
+   
+const featuredContainer = document.getElementById("featuredFoods");
+
+subscribeToMenu(function (foods) {
+    featuredContainer.innerHTML = "";
+
+    const featuredFoods = foods.filter(food =>
+        food.featured === true && food.available !== false
+    );
+
+    if (featuredFoods.length === 0) {
+        featuredContainer.textContent = "No featured foods available yet.";
+        return;
+    }
+
+    featuredFoods.forEach(food => {
+        const card = document.createElement("div");
+        card.className = "food-card";
+
+        const visual = document.createElement("div");
+        visual.className = "food-visual";
+        visual.textContent = food.emoji || "🍽️";
+
+        const info = document.createElement("div");
+        info.className = "food-info";
+
+        const name = document.createElement("h3");
+        name.textContent = food.name;
+
+        const description = document.createElement("p");
+        description.className = "food-description";
+        description.textContent = food.description || "";
+
+        const bottom = document.createElement("div");
+        bottom.className = "food-bottom";
+
+        const price = document.createElement("span");
+        price.className = "price";
+        price.textContent = "₱" + food.price;
+
+        bottom.appendChild(price);
+        info.append(name, description, bottom);
+        card.append(visual, info);
+        featuredContainer.appendChild(card);
+    });
+});
+
 </script>
 
 
