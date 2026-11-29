@@ -278,6 +278,19 @@ ${order.status === "Completed" ? `
         Close Order
     </button>
 ` : ""}
+
+function updateOrder(id, status) {
+    const orders = JSON.parse(localStorage.getItem("orders")) || [];
+
+    const order = orders.find(item => String(item.id) === String(id));
+
+    if (order) {
+        order.status = status;
+        localStorage.setItem("orders", JSON.stringify(orders));
+        displayOrders();
+    }
+}
+
 function closeOrder(id) {
     if (!confirm("Close this completed order?")) return;
 
@@ -295,18 +308,6 @@ function closeOrder(id) {
             `;
         })
         .join("");
-}
-
-function updateOrder(id, status) {
-    const orders = JSON.parse(localStorage.getItem("orders")) || [];
-
-    const order = orders.find(item => String(item.id) === String(id));
-
-    if (order) {
-        order.status = status;
-        localStorage.setItem("orders", JSON.stringify(orders));
-        displayOrders();
-    }
 }
 
 let sharedFoods = [];
