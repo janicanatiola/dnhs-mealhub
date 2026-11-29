@@ -269,9 +269,27 @@ function displayOrders() {
                             Ready
                         </button>
 
-                        <button onclick="updateOrder('${order.id}', 'Completed')">
-                            Completed
-                        </button>
+                       <button onclick="updateOrder('${order.id}', 'Completed')">
+    Completed
+</button>
+
+${order.status === "Completed" ? `
+    <button onclick="closeOrder('${order.id}')">
+        Close Order
+    </button>
+` : ""}
+function closeOrder(id) {
+    if (!confirm("Close this completed order?")) return;
+
+    const orders = JSON.parse(localStorage.getItem("orders")) || [];
+
+    const remainingOrders = orders.filter(
+        order => String(order.id) !== String(id)
+    );
+
+    localStorage.setItem("orders", JSON.stringify(remainingOrders));
+    displayOrders();
+}
                     </div>
                 </div>
             `;
