@@ -754,38 +754,33 @@ subscribeToMenu(function(updatedFoods) {
 
 
 
+
 function displayStock() {
-   const stock =
-       JSON.parse(localStorage.getItem("foodStock")) || {};
+    const container = document.getElementById("stock");
 
+    container.innerHTML = getAllFoods().map(food => {
+        const available = food.available !== false;
 
-   const container = document.getElementById("stock");
+        return `
+            <div class="stock-row">
+                <div>
+                    <span style="font-size:25px;">${food.emoji}</span>
+                    <strong>${food.name}</strong>
+                </div>
 
+                <button
+                    class="stock-toggle ${available ? "stock-on" : "stock-off"}"
+                    onclick="toggleStock('${food.id}')"
+                >
+                    ${available ? "Available" : "Sold Out"}
+                </button>
+            </div>
+        `;
+    }).join("");
 
-   container.innerHTML = getAllFoods().map(food => {
-       const available = food.available !== false;
-
-       return `
-           <div class="stock-row">
-               <div>
-                   <span style="font-size:25px;">${food.emoji}</span>
-                   <strong>${food.name}</strong>
-               </div>
-
-
-               <button
-                   class="stock-toggle ${available ? "stock-on" : "stock-off"}"
-                   onclick="toggleStock(${food.id})"
-               >
-                   ${available ? "Available" : "Sold Out"}
-               </button>
-           </div>
-       `;
-   }).join("");
-
-
-   displayCustomFoods();
+    displayCustomFoods();
 }
+
 
 
 
