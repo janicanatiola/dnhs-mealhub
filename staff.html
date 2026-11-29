@@ -169,28 +169,33 @@
 <script src="firebase.js"></script>
 
 <script>
-function loginStaff() {
+
+async function loginStaff() {
     const email = document
         .getElementById("staffEmail")
         .value
         .trim()
         .toLowerCase();
 
-    if (!email.endsWith("@gmail.com")) {
-        alert("Access denied. Please use an authorized Gmail address.");
-        return;
-    }
-
     const password = document.getElementById("staffPassword").value;
 
-    if (password !== "DNHSSTAFF2026") {
-        alert("Incorrect staff password.");
+    if (email !== "natiolajanica@gmail.com") {
+        alert("Access denied. Unauthorized email.");
         return;
     }
 
-    localStorage.setItem("staffLoggedIn", "true");
-    showDashboard();
+    try {
+        await firebase.auth().signInWithEmailAndPassword(email, password);
+
+        localStorage.setItem("staffLoggedIn", "true");
+        showDashboard();
+
+    } catch (error) {
+        console.error("Staff login error:", error);
+        alert("Firebase login failed: " + error.message);
+    }
 }
+
 
 function showDashboard() {
     document.getElementById("loginBox").style.display = "none";
