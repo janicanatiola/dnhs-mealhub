@@ -333,156 +333,9 @@
 
 
 
-       <div class="food-grid">
-
-
-           <div class="food-card">
-
-
-               <div class="food-visual">
-
-
-                   <span class="food-tag">
-                       Popular
-                   </span>
-
-
-                   🍗
-
-
-               </div>
-
-
-               <div class="food-info">
-
-
-                   <h3>
-                       Fried Chicken
-                   </h3>
-
-
-                   <p class="food-description">
-                       Crispy and filling school meal.
-                   </p>
-
-
-                   <div class="food-bottom">
-
-
-                       <span class="price">
-                           ₱45
-                       </span>
-
-
-                   </div>
-
-
-               </div>
-
-
-           </div>
-
-
-
-
-           <div class="food-card">
-
-
-               <div class="food-visual">
-
-
-                   <span class="food-tag">
-                       Favorite
-                   </span>
-
-
-                   🍔
-
-
-               </div>
-
-
-               <div class="food-info">
-
-
-                   <h3>
-                       Classic Burger
-                   </h3>
-
-
-                   <p class="food-description">
-                       A quick and tasty canteen favorite.
-                   </p>
-
-
-                   <div class="food-bottom">
-
-
-                       <span class="price">
-                           ₱40
-                       </span>
-
-
-                   </div>
-
-
-               </div>
-
-
-           </div>
-
-
-
-
-           <div class="food-card">
-
-
-               <div class="food-visual">
-
-
-                   <span class="food-tag">
-                       Drink
-                   </span>
-
-
-                   🥤
-
-
-               </div>
-
-
-               <div class="food-info">
-
-
-                   <h3>
-                       Iced Tea
-                   </h3>
-
-
-                   <p class="food-description">
-                       A refreshing drink for lunch.
-                   </p>
-
-
-                   <div class="food-bottom">
-
-
-                       <span class="price">
-                           ₱20
-                       </span>
-
-
-                   </div>
-
-
-               </div>
-
-
-           </div>
-
-
-       </div>
-
+      <div class="food-grid" id="featuredFoods">
+    <p>Loading featured foods...</p>
+</div>
 
    </section>
 
@@ -510,7 +363,10 @@
 
 </footer>
 
-
+<script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore-compat.js"></script>
+<script src="firebase.js"></script>
 <script>
 function trackLatestOrder() {
    const id = localStorage.getItem("latestOrderId");
