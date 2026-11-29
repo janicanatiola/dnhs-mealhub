@@ -331,6 +331,13 @@ function displayStock() {
                 >
                     ${available ? "Available" : "Sold Out"}
                 </button>
+
+                <button
+                    class="stock-toggle"
+                    onclick="toggleFeatured('${food.id}')"
+                >
+                    ${food.featured === true ? "Unfeature" : "Feature"}
+                </button>
             </div>
         `;
     }).join("");
@@ -338,6 +345,22 @@ function displayStock() {
     displayCustomFoods();
 }
 
+    async function toggleFeatured(id) {
+    const food = getAllFoods().find(item => item.id === id);
+
+    if (!food) return;
+
+    try {
+        await db.collection("menu").doc(id).update({
+            featured: food.featured !== true
+        });
+    } catch (error) {
+        console.error("Feature update failed:", error);
+        alert("Could not update featured status: " + error.message);
+    }
+}
+
+    
 async function saveFood(event) {
     event.preventDefault();
 
