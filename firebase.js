@@ -27,7 +27,7 @@ function money(value) {
   });
 }
 
-// Get menu items once
+// Get menu items
 async function getMenuItems() {
   const snapshot = await db.collection(MENU_COLLECTION).get();
 
@@ -37,7 +37,7 @@ async function getMenuItems() {
   }));
 }
 
-// Automatically listen for menu changes across devices
+// Real-time menu updates
 function subscribeToMenu(callback, onError = console.error) {
   return db.collection(MENU_COLLECTION).onSnapshot(
     snapshot => {
@@ -55,7 +55,7 @@ function subscribeToMenu(callback, onError = console.error) {
   );
 }
 
-// Add or update a menu item
+// Add or update menu item
 async function saveMenuItem(item) {
   const id = item.id
     ? String(item.id)
@@ -90,7 +90,60 @@ async function setMenuAvailability(id, available) {
   });
 }
 
-// Delete a menu item
+// Delete menu item
 async function deleteMenuItem(id) {
   await db.collection(MENU_COLLECTION).doc(String(id)).delete();
+}
+
+// ORIGINAL ORDER FUNCTION RESTORED
+async function createOrder(cartItems) {
+  if (!Array.isArray(cartItems) || cartItems.length === 0) {
+    throw new Error("Your cart is empty.");
+  }
+
+  const menu = await getMenuItems();
+
+  const items = cartItems.map(cartItem => {
+    const food = menu.find(
+      item => String(item.id) === String(cartItem.id)
+    );
+
+    if (!food || food.available === false) {
+      throw new Error(`${cartItem.name} is unavailable.`);
+    }
+
+    const quantity = Math.floor(Number(cartItem.quantity));
+
+    if (quantity < 1 || quantity > 50) {
+      throw new Error("Invalid quantity.");
+    }
+
+    return {
+      id: String(food.id),
+      name: food.name,
+      price: Number(food.price),
+      emoji: food.emoji || "🍽️",
+      quantity
+    };
+  });
+
+  const total = items.reduce(
+    (sum, item) => sum + item.price * item.quantity,
+    0
+  );
+
+  const orderRef = db.collection(ORDERS_COLLECTION).doc();
+
+  await orderRef.set({
+    items,
+    total,
+    status: "Pending",
+    createdAtMs: Date.now(),
+    createdAt: firebase.firestore.FieldValue.serverTimestamp()
+  });
+
+  localStorage.setItem("latestOrderId", orderRef.id);
+  localStorage.removeItem("cart");
+
+  return orderRef.id;
 }
