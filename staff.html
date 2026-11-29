@@ -358,7 +358,6 @@ async function saveFood(event) {
     const emoji = document.getElementById("foodEmoji").value.trim();
     const description = document.getElementById("foodDescription").value.trim();
     const image = document.getElementById("foodImage").value.trim();
-    const featured = document.getElementById("foodFeatured").checked;
 
     if (!name || !emoji || !description || !Number.isFinite(price) || price <= 0) {
         alert("Please enter valid details for every field.");
