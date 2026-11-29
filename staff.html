@@ -25,6 +25,7 @@
 </header>
 
 <main class="container">
+
     <div id="loginBox" class="card" style="max-width:500px; margin:50px auto;">
         <h2>👩‍💼 Staff Login</h2>
 
@@ -38,7 +39,6 @@
 
         <input id="staffEmail" type="email" placeholder="Enter your email">
 
-       
         <input
             type="password"
             id="staffPassword"
@@ -54,6 +54,7 @@
     </div>
 
     <div id="dashboard" style="display:none;">
+
         <button
             type="button"
             class="logout-btn"
@@ -68,6 +69,7 @@
         </div>
 
         <div class="dashboard-grid">
+
             <div class="card">
                 <h2>📦 Incoming Orders</h2>
                 <div id="orders"></div>
@@ -75,6 +77,7 @@
 
             <div class="card">
                 <h2>🍔 Food Availability</h2>
+
                 <p style="color:#637267;">
                     Mark food as available or sold out.
                 </p>
@@ -84,6 +87,7 @@
                 <h3>➕ Add a Menu Item</h3>
 
                 <form id="foodForm" onsubmit="saveFood(event)">
+
                     <input type="hidden" id="foodId">
 
                     <label for="foodName">Food Name</label>
@@ -132,8 +136,6 @@
                         type="text"
                         placeholder="e.g. siomai-rice.png"
                     >
-                   
-            
 
                     <button
                         type="submit"
@@ -146,6 +148,7 @@
                     <button type="button" onclick="resetFoodForm()">
                         Clear Form
                     </button>
+
                 </form>
 
                 <h3>📝 Custom Menu Items</h3>
@@ -155,8 +158,10 @@
 
                 <div id="stock"></div>
             </div>
+
         </div>
     </div>
+
 </main>
 
 <footer>
@@ -164,13 +169,15 @@
     Staff Management System
 </footer>
 
-<!-- Firebase scripts must load before firebase.js and the page JavaScript -->
+<!-- Firebase -->
 <script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore-compat.js"></script>
 <script src="firebase.js"></script>
 
 <script>
+
+// STAFF LOGIN
 
 async function loginStaff() {
     const email = document
@@ -198,7 +205,6 @@ async function loginStaff() {
     }
 }
 
-
 function showDashboard() {
     document.getElementById("loginBox").style.display = "none";
     document.getElementById("dashboard").style.display = "block";
@@ -213,6 +219,9 @@ function logoutStaff() {
     document.getElementById("dashboard").style.display = "none";
     document.getElementById("loginBox").style.display = "block";
 }
+
+
+// DISPLAY ORDERS
 
 function displayOrders() {
     const orders = JSON.parse(localStorage.getItem("orders")) || [];
@@ -229,12 +238,14 @@ function displayOrders() {
         .slice()
         .reverse()
         .map(order => {
+
             const items = order.items
                 .map(item => `${item.emoji} ${item.name} × ${item.quantity}`)
                 .join("<br>");
 
             return `
                 <div class="order-admin">
+
                     <h3>Order #${order.id}</h3>
 
                     <p><strong>${order.name}</strong></p>
@@ -261,35 +272,65 @@ function displayOrders() {
                     </p>
 
                     <div class="admin-buttons">
-                        <button onclick="updateOrder('${order.id}', 'Preparing')">
+
+                        <button
+                            type="button"
+                            onclick="updateOrder('${order.id}', 'Preparing')"
+                        >
                             Preparing
                         </button>
 
-                        <button onclick="updateOrder('${order.id}', 'Ready')">
+                        <button
+                            type="button"
+                            onclick="updateOrder('${order.id}', 'Ready')"
+                        >
                             Ready
                         </button>
 
-                       <button onclick="updateOrder('${order.id}', 'Completed')">
-    Completed
-</button>
+                        <button
+                            type="button"
+                            onclick="updateOrder('${order.id}', 'Completed')"
+                        >
+                            Completed
+                        </button>
 
-${order.status === "Completed" ? `
-    <button onclick="closeOrder('${order.id}')">
-        Close Order
-    </button>
-` : ""}
+                        ${order.status === "Completed" ? `
+                            <button
+                                type="button"
+                                onclick="closeOrder('${order.id}')"
+                            >
+                                Close Order
+                            </button>
+                        ` : ""}
+
+                    </div>
+                </div>
+            `;
+        })
+        .join("");
+}
+
+
+// UPDATE ORDER STATUS
 
 function updateOrder(id, status) {
     const orders = JSON.parse(localStorage.getItem("orders")) || [];
 
-    const order = orders.find(item => String(item.id) === String(id));
+    const order = orders.find(
+        item => String(item.id) === String(id)
+    );
 
     if (order) {
         order.status = status;
+
         localStorage.setItem("orders", JSON.stringify(orders));
+
         displayOrders();
     }
 }
+
+
+// CLOSE COMPLETED ORDER
 
 function closeOrder(id) {
     if (!confirm("Close this completed order?")) return;
@@ -301,14 +342,14 @@ function closeOrder(id) {
     );
 
     localStorage.setItem("orders", JSON.stringify(remainingOrders));
+
     displayOrders();
+
+    alert("Order closed successfully!");
 }
-                    </div>
-                </div>
-            `;
-        })
-        .join("");
-}
+
+
+// FOOD MANAGEMENT
 
 let sharedFoods = [];
 
@@ -320,11 +361,16 @@ function getAllFoods() {
     return sharedFoods;
 }
 
-// Listen for menu changes from Firestore
+
+// LISTEN FOR FIRESTORE MENU CHANGES
+
 subscribeToMenu(function(updatedFoods) {
     sharedFoods = updatedFoods;
     displayStock();
 });
+
+
+// DISPLAY STOCK
 
 function displayStock() {
     const container = document.getElementById("stock");
@@ -332,6 +378,7 @@ function displayStock() {
     container.innerHTML = getAllFoods().map(food => {
         return `
             <div class="stock-row">
+
                 <div>
                     <span style="font-size:25px;">${food.emoji}</span>
                     <strong>${food.name}</strong>
@@ -343,6 +390,7 @@ function displayStock() {
                 >
                     ${food.featured === true ? "Unfeature" : "Feature"}
                 </button>
+
             </div>
         `;
     }).join("");
@@ -350,7 +398,10 @@ function displayStock() {
     displayCustomFoods();
 }
 
-    async function toggleFeatured(id) {
+
+// FEATURE / UNFEATURE
+
+async function toggleFeatured(id) {
     const food = getAllFoods().find(item => item.id === id);
 
     if (!food) return;
@@ -359,13 +410,16 @@ function displayStock() {
         await db.collection("menu").doc(id).update({
             featured: food.featured !== true
         });
+
     } catch (error) {
         console.error("Feature update failed:", error);
         alert("Could not update featured status: " + error.message);
     }
 }
 
-    
+
+// ADD OR EDIT FOOD
+
 async function saveFood(event) {
     event.preventDefault();
 
@@ -390,17 +444,22 @@ async function saveFood(event) {
             category,
             emoji,
             description,
-           image,
-           available: true
+            image,
+            available: true
         });
 
         resetFoodForm();
+
         alert(id ? "Menu item updated!" : "Menu item added!");
+
     } catch (error) {
         console.error(error);
         alert("Save failed: " + error.message);
     }
 }
+
+
+// EDIT FOOD
 
 function editFood(id) {
     const food = getCustomFoods().find(
@@ -416,6 +475,7 @@ function editFood(id) {
     document.getElementById("foodEmoji").value = food.emoji;
     document.getElementById("foodDescription").value = food.description;
     document.getElementById("foodImage").value = food.image || "";
+
     document.getElementById("foodSubmitBtn").textContent = "Save Changes";
 
     document.getElementById("foodForm").scrollIntoView({
@@ -424,17 +484,24 @@ function editFood(id) {
     });
 }
 
+
+// DELETE FOOD
+
 async function deleteFood(id) {
     if (!confirm("Delete this menu item?")) return;
 
     try {
         await deleteMenuItem(id);
         alert("Menu item deleted!");
+
     } catch (error) {
         console.error(error);
         alert("Could not delete the food item.");
     }
 }
+
+
+// DISPLAY CUSTOM FOODS
 
 function displayCustomFoods() {
     const container = document.getElementById("customFoods");
@@ -446,16 +513,19 @@ function displayCustomFoods() {
     }
 
     container.innerHTML = customFoods.map(food => {
+
         const available = food.available !== false;
 
         return `
             <div class="stock-row">
+
                 <div>
                     <strong>${food.emoji} ${food.name}</strong>
                     <p>₱${food.price} · ${food.category}</p>
                 </div>
 
                 <div class="admin-buttons">
+
                     <button
                         type="button"
                         class="stock-toggle ${available ? "stock-on" : "stock-off"}"
@@ -464,24 +534,38 @@ function displayCustomFoods() {
                         ${available ? "Available" : "Sold Out"}
                     </button>
 
-                    <button type="button" onclick="editFood('${food.id}')">
+                    <button
+                        type="button"
+                        onclick="editFood('${food.id}')"
+                    >
                         Edit
                     </button>
 
-                    <button type="button" onclick="deleteFood('${food.id}')">
+                    <button
+                        type="button"
+                        onclick="deleteFood('${food.id}')"
+                    >
                         Delete
                     </button>
+
                 </div>
             </div>
         `;
     }).join("");
 }
+
+
+// RESET FOOD FORM
+
 function resetFoodForm() {
     document.getElementById("foodForm").reset();
     document.getElementById("foodImage").value = "";
     document.getElementById("foodId").value = "";
     document.getElementById("foodSubmitBtn").textContent = "Add Food";
 }
+
+
+// TOGGLE FOOD AVAILABILITY
 
 async function toggleStock(id) {
     const food = getCustomFoods().find(
@@ -492,15 +576,20 @@ async function toggleStock(id) {
 
     try {
         await setMenuAvailability(id, food.available === false);
+
     } catch (error) {
         console.error(error);
         alert("Could not update food availability.");
     }
 }
 
+
+// KEEP STAFF LOGIN
+
 if (localStorage.getItem("staffLoggedIn") === "true") {
     showDashboard();
 }
+
 </script>
 
 </body>
