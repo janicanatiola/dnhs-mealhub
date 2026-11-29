@@ -372,7 +372,7 @@ async function saveFood(event) {
         alert(id ? "Menu item updated!" : "Menu item added!");
     } catch (error) {
         console.error(error);
-        alert("Could not save the food item. Please try again.");
+        alert("Save failed: " + error.message);
     }
 }
 
