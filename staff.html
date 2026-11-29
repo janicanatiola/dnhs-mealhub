@@ -444,7 +444,13 @@ function displayCustomFoods() {
                 </div>
 
                 <div class="admin-buttons">
-                   
+                    <button
+                        type="button"
+                        class="stock-toggle ${available ? "stock-on" : "stock-off"}"
+                        onclick="toggleStock('${food.id}')"
+                    >
+                        ${available ? "Available" : "Sold Out"}
+                    </button>
 
                     <button type="button" onclick="editFood('${food.id}')">
                         Edit
@@ -458,7 +464,6 @@ function displayCustomFoods() {
         `;
     }).join("");
 }
-
 function resetFoodForm() {
     document.getElementById("foodForm").reset();
     document.getElementById("foodImage").value = "";
