@@ -316,21 +316,12 @@ function displayStock() {
     const container = document.getElementById("stock");
 
     container.innerHTML = getAllFoods().map(food => {
-        const available = food.available !== false;
-
         return `
             <div class="stock-row">
                 <div>
                     <span style="font-size:25px;">${food.emoji}</span>
                     <strong>${food.name}</strong>
                 </div>
-
-                <button
-                    class="stock-toggle ${available ? "stock-on" : "stock-off"}"
-                    onclick="toggleStock('${food.id}')"
-                >
-                    ${available ? "Available" : "Sold Out"}
-                </button>
 
                 <button
                     class="stock-toggle"
