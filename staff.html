@@ -1,759 +1,304 @@
+
 <!DOCTYPE html>
 <html lang="en">
-
-
 <head>
-
-
-   <meta charset="UTF-8">
-
-
-   <meta
-       name="viewport"
-       content="width=device-width, initial-scale=1.0"
-   >
-
-
-   <title>
-       Staff Dashboard - DNHS MealHub
-   </title>
-
-
-   <link
-       rel="stylesheet"
-       href="style.css"
-   >
-
-
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff Dashboard - DNHS MealHub</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 
-
 <body>
-
-
 <header>
+    <nav class="navbar">
+        <a href="index.html" class="logo">
+            <img src="logo.png" alt="DNHS MealHub Logo">
+        </a>
 
-
-   <nav class="navbar">
-
-
-       <a
-           href="index.html"
-           class="logo"
-       >
-
-
-           <img
-               src="logo.png"
-               alt="DNHS MealHub Logo"
-           >
-
-
-       </a>
-
-
-
-
-       <div class="nav-links">
-
-
-           <a href="index.html">
-               Home
-           </a>
-
-
-           <a href="menu.html">
-               Menu
-           </a>
-
-
-           <a
-               href="cart.html"
-               class="nav-cart"
-           >
-               🛒 Cart
-           </a>
-
-
-           <a href="staff.html">
-               👤 Staff
-           </a>
-
-
-       </div>
-
-
-   </nav>
-
-
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="menu.html">Menu</a>
+            <a href="cart.html" class="nav-cart">🛒 Cart</a>
+            <a href="staff.html">👤 Staff</a>
+        </div>
+    </nav>
 </header>
 
-
-
-
 <main class="container">
-
-
-
-
-   <div
-       id="loginBox"
-       class="card"
-       style="
-           max-width:500px;
-           margin:50px auto;
-       "
-   >
-
-
-       <h2>
-           👩‍💼 Staff Login
-       </h2>
-
-
-
-
-       <p>
-
-
-           Authorized DepEd staff can manage
-           orders and food availability here.
-
-
-       </p>
-
-
-
-
-       <div class="notice">
-
-
-           Only emails ending in
-           <strong>@gmail.com</strong>
-           are authorized.
-
-
-       </div>
-
-
-
-
-       <br>
-
-
-
-
-       <input
-           id="staffEmail"
-           type="email"
-           placeholder="Enter your email"
-       >
-
-
-       <label for="staffPassword">Staff Password</label>
-       <input
-           type="password"
-           id="staffPassword"
-           placeholder="Enter staff password"
-           required
->
-
-
-
-
-       <br><br>
-
-
-
-
-       <button
-           class="primary-btn"
-           onclick="loginStaff()"
-       >
-
-
-           Login
-
-
-       </button>
-
-
-   </div>
-
-
-
-
-<div
-   id="dashboard"
-   style="display:none;"
->
-
-
- 
-<button
-   type="button"
-   class="logout-btn"
-   onclick="logoutStaff()"
->
-   ↪ Logout
-</button>
-
-
-
-
-   <div class="page-title">
-
-
-
-
-           <h2>
-               📊 Staff Dashboard
-           </h2>
-
-
-           <p>
-               Manage incoming orders and food availability.
-           </p>
-
-
-       </div>
-
-
-
-
-       <div class="dashboard-grid">
-
-
-
-
-           <div class="card">
-
-
-               <h2>
-                   📦 Incoming Orders
-               </h2>
-
-
-               <div id="orders"></div>
-
-
-           </div>
-
-
-
-
-           <div class="card">
-
-
-               <h2>
-                   🍔 Food Availability
-               </h2>
-
-
-               <p style="color:#637267;">
-
-
-                   Mark food as available or sold out.
-
-
-               </p>
-
-
-<hr>
-
-
-<h3>➕ Add a Menu Item</h3>
-
-
-<form id="foodForm" onsubmit="saveFood(event)">
-   <input type="hidden" id="foodId">
-
-
-   <label for="foodName">Food Name</label>
-   <input id="foodName" type="text" placeholder="e.g. Siomai Rice" required>
-
-
-   <label for="foodPrice">Price (₱)</label>
-   <input id="foodPrice" type="number" min="1" step="0.01" placeholder="e.g. 35" required>
-
-
-   <label for="foodCategory">Category</label>
-   <select id="foodCategory" required>
-       <option value="Meals">Meals</option>
-       <option value="Snacks">Snacks</option>
-       <option value="Drinks">Drinks</option>
-   </select>
-
-
-   <label for="foodEmoji">Food Emoji</label>
-   <input id="foodEmoji" type="text" placeholder="e.g. 🍱" required>
-
-
-   <label for="foodDescription">Description</label>
-   <textarea id="foodDescription" placeholder="Describe the food..." required></textarea>
-
-
-<label for="foodImage">Food Photo Filename</label>
-<input
-   id="foodImage"
-   type="text"
-   placeholder="e.g. siomai-rice.png"
->
-   <button type="submit" class="primary-btn" id="foodSubmitBtn">
-       Add Food
-   </button>
-
-
-   <button type="button" onclick="resetFoodForm()">
-       Clear Form
-   </button>
-</form>
-
-
-<h3>📝 Custom Menu Items</h3>
-<div id="customFoods"></div>
-
-
-<hr>
-
-
-               <div id="stock"></div>
-
-
-           </div>
-
-
-
-
-       </div>
-
-
-   </div>
-
-
+    <div id="loginBox" class="card" style="max-width:500px; margin:50px auto;">
+        <h2>👩‍💼 Staff Login</h2>
+
+        <p>Authorized DepEd staff can manage orders and food availability here.</p>
+
+        <div class="notice">
+            Only emails ending in <strong>@gmail.com</strong> are authorized.
+        </div>
+
+        <br>
+
+        <input id="staffEmail" type="email" placeholder="Enter your email">
+
+        <label for="staffPassword">Staff Password</label>
+        <input
+            type="password"
+            id="staffPassword"
+            placeholder="Enter staff password"
+            required
+        >
+
+        <br><br>
+
+        <button class="primary-btn" onclick="loginStaff()">
+            Login
+        </button>
+    </div>
+
+    <div id="dashboard" style="display:none;">
+        <button
+            type="button"
+            class="logout-btn"
+            onclick="logoutStaff()"
+        >
+            ↪ Logout
+        </button>
+
+        <div class="page-title">
+            <h2>📊 Staff Dashboard</h2>
+            <p>Manage incoming orders and food availability.</p>
+        </div>
+
+        <div class="dashboard-grid">
+            <div class="card">
+                <h2>📦 Incoming Orders</h2>
+                <div id="orders"></div>
+            </div>
+
+            <div class="card">
+                <h2>🍔 Food Availability</h2>
+                <p style="color:#637267;">
+                    Mark food as available or sold out.
+                </p>
+
+                <hr>
+
+                <h3>➕ Add a Menu Item</h3>
+
+                <form id="foodForm" onsubmit="saveFood(event)">
+                    <input type="hidden" id="foodId">
+
+                    <label for="foodName">Food Name</label>
+                    <input
+                        id="foodName"
+                        type="text"
+                        placeholder="e.g. Siomai Rice"
+                        required
+                    >
+
+                    <label for="foodPrice">Price (₱)</label>
+                    <input
+                        id="foodPrice"
+                        type="number"
+                        min="1"
+                        step="0.01"
+                        placeholder="e.g. 35"
+                        required
+                    >
+
+                    <label for="foodCategory">Category</label>
+                    <select id="foodCategory" required>
+                        <option value="Meals">Meals</option>
+                        <option value="Snacks">Snacks</option>
+                        <option value="Drinks">Drinks</option>
+                    </select>
+
+                    <label for="foodEmoji">Food Emoji</label>
+                    <input
+                        id="foodEmoji"
+                        type="text"
+                        placeholder="e.g. 🍱"
+                        required
+                    >
+
+                    <label for="foodDescription">Description</label>
+                    <textarea
+                        id="foodDescription"
+                        placeholder="Describe the food..."
+                        required
+                    ></textarea>
+
+                    <label for="foodImage">Food Photo Filename</label>
+                    <input
+                        id="foodImage"
+                        type="text"
+                        placeholder="e.g. siomai-rice.png"
+                    >
+
+                    <button
+                        type="submit"
+                        class="primary-btn"
+                        id="foodSubmitBtn"
+                    >
+                        Add Food
+                    </button>
+
+                    <button type="button" onclick="resetFoodForm()">
+                        Clear Form
+                    </button>
+                </form>
+
+                <h3>📝 Custom Menu Items</h3>
+                <div id="customFoods"></div>
+
+                <hr>
+
+                <div id="stock"></div>
+            </div>
+        </div>
+    </div>
 </main>
 
-
-
-
 <footer>
-
-
-   <div class="footer-title">
-       🍱 DNHS MealHub
-   </div>
-
-
-   Staff Management System
-
-
+    <div class="footer-title">🍱 DNHS MealHub</div>
+    Staff Management System
 </footer>
 
-
-
-
-<script>
-
-
+<!-- Firebase scripts must load before firebase.js and the page JavaScript -->
 <script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore-compat.js"></script>
 <script src="firebase.js"></script>
 
+<script>
 function loginStaff() {
+    const email = document
+        .getElementById("staffEmail")
+        .value
+        .trim()
+        .toLowerCase();
 
+    if (!email.endsWith("@gmail.com")) {
+        alert("Access denied. Please use an authorized Gmail address.");
+        return;
+    }
 
-   const email =
-       document
-           .getElementById(
-               "staffEmail"
-           )
-           .value
-           .trim()
-           .toLowerCase();
+    const password = document.getElementById("staffPassword").value;
 
+    if (password !== "DNHSSTAFF2026") {
+        alert("Incorrect staff password.");
+        return;
+    }
 
-
-
-   if (
-       !email.endsWith(
-           "@gmail.com"
-       )
-   ) {
-
-
-       alert(
-           "Access denied. Please use an authorized Gmail address."
-       );
-
-
-       return;
-
-
-   }
-
-
-   const password = document.getElementById("staffPassword").value;
-
-
-if (password !== "DNHSSTAFF2026") {
-   alert("Incorrect staff password.");
-   return;
+    localStorage.setItem("staffLoggedIn", "true");
+    showDashboard();
 }
-
-
-   localStorage.setItem(
-       "staffLoggedIn",
-       "true"
-   );
-
-
-
-
-   showDashboard();
-
-
-}
-
-
-
 
 function showDashboard() {
+    document.getElementById("loginBox").style.display = "none";
+    document.getElementById("dashboard").style.display = "block";
 
-
-   document.getElementById(
-       "loginBox"
-   ).style.display = "none";
-
-
-
-
-   document.getElementById(
-       "dashboard"
-   ).style.display = "block";
-
-
-
-
-   displayOrders();
-
-
-   displayStock();
-
-
+    displayOrders();
+    displayStock();
 }
-
-
-
 
 function logoutStaff() {
-   localStorage.removeItem("staffLoggedIn");
+    localStorage.removeItem("staffLoggedIn");
 
-
-   document.getElementById("dashboard").style.display = "none";
-   document.getElementById("loginBox").style.display = "block";
+    document.getElementById("dashboard").style.display = "none";
+    document.getElementById("loginBox").style.display = "block";
 }
-
-
-
 
 function displayOrders() {
-
-
-   const orders =
-       JSON.parse(
-           localStorage.getItem("orders")
-       ) || [];
-
-
-
-
-   const container =
-       document.getElementById(
-           "orders"
-       );
-
-
-
-
-   if (orders.length === 0) {
-
-
-       container.innerHTML = `
-
-
-           <div class="notice">
-               No orders yet.
-           </div>
-
-
-       `;
-
-
-       return;
-
-
-   }
-
-
-
-
-   container.innerHTML =
-       orders
-           .slice()
-           .reverse()
-           .map(order => {
-
-
-               const items =
-                   order.items
-                       .map(
-                           item =>
-                               `${item.emoji}
-                               ${item.name}
-                               × ${item.quantity}`
-                       )
-                       .join("<br>");
-
-
-
-
-               return `
-
-
-                   <div class="order-admin">
-
-
-                       <h3>
-                           Order #${order.id}
-                       </h3>
-
-
-
-
-                       <p>
-
-
-                           <strong>
-                               ${order.name}
-                           </strong>
-
-
-                       </p>
-
-
-
-
-                       <p>
-
-
-                           Grade:
-                           ${order.grade}
-
-
-                           <br>
-
-
-                           Section:
-                           ${order.section}
-
-
-                       </p>
-
-
-
-
-                       <p>
-                           ${items}
-                       </p>
-
-
-
-
-                       <p>
-
-
-                           Total:
-
-
-                           <strong>
-                               ₱${order.total}
-                           </strong>
-
-
-                       </p>
-
-
-
-
-                       <p>
-
-
-                           ${
-                               order.method === "delivery"
-
-
-                                   ? "🚚 Delivery"
-
-
-                                   : "🏃 Pickup"
-
-
-                           }
-
-
-                       </p>
-
-
-
-
-                       <p>
-
-
-                           Status:
-
-
-                           <span class="order-status">
-                               ${order.status}
-                           </span>
-
-
-                       </p>
-
-
-
-
-                       <div class="admin-buttons">
-
-
-
-
-                           <button
-                               onclick="
-                                   updateOrder(
-                                       ${order.id},
-                                       'Preparing'
-                                   )
-                               "
-                           >
-                               Preparing
-                           </button>
-
-
-
-
-                           <button
-                               onclick="
-                                   updateOrder(
-                                       ${order.id},
-                                       'Ready'
-                                   )
-                               "
-                           >
-                               Ready
-                           </button>
-
-
-
-
-                           <button
-                               onclick="
-                                   updateOrder(
-                                       ${order.id},
-                                       'Completed'
-                                   )
-                               "
-                           >
-                               Completed
-                           </button>
-
-
-
-
-                       </div>
-
-
-                   </div>
-
-
-               `;
-
-
-           })
-           .join("");
-
-
+    const orders = JSON.parse(localStorage.getItem("orders")) || [];
+    const container = document.getElementById("orders");
+
+    if (orders.length === 0) {
+        container.innerHTML = `
+            <div class="notice">No orders yet.</div>
+        `;
+        return;
+    }
+
+    container.innerHTML = orders
+        .slice()
+        .reverse()
+        .map(order => {
+            const items = order.items
+                .map(item => `${item.emoji} ${item.name} × ${item.quantity}`)
+                .join("<br>");
+
+            return `
+                <div class="order-admin">
+                    <h3>Order #${order.id}</h3>
+
+                    <p><strong>${order.name}</strong></p>
+
+                    <p>
+                        Grade: ${order.grade}<br>
+                        Section: ${order.section}
+                    </p>
+
+                    <p>${items}</p>
+
+                    <p>
+                        Total:
+                        <strong>₱${order.total}</strong>
+                    </p>
+
+                    <p>
+                        ${order.method === "delivery" ? "🚚 Delivery" : "🏃 Pickup"}
+                    </p>
+
+                    <p>
+                        Status:
+                        <span class="order-status">${order.status}</span>
+                    </p>
+
+                    <div class="admin-buttons">
+                        <button onclick="updateOrder('${order.id}', 'Preparing')">
+                            Preparing
+                        </button>
+
+                        <button onclick="updateOrder('${order.id}', 'Ready')">
+                            Ready
+                        </button>
+
+                        <button onclick="updateOrder('${order.id}', 'Completed')">
+                            Completed
+                        </button>
+                    </div>
+                </div>
+            `;
+        })
+        .join("");
 }
-
-
-
 
 function updateOrder(id, status) {
+    const orders = JSON.parse(localStorage.getItem("orders")) || [];
 
+    const order = orders.find(item => String(item.id) === String(id));
 
-   const orders =
-       JSON.parse(
-           localStorage.getItem("orders")
-       ) || [];
-
-
-
-
-   const order =
-       orders.find(
-           item =>
-               item.id === id
-       );
-
-
-
-
-   if (order) {
-
-
-       order.status = status;
-
-
-
-
-       localStorage.setItem(
-           "orders",
-           JSON.stringify(orders)
-       );
-
-
-
-
-       displayOrders();
-
-
-   }
-
-
+    if (order) {
+        order.status = status;
+        localStorage.setItem("orders", JSON.stringify(orders));
+        displayOrders();
+    }
 }
-
-
-
-
 
 let sharedFoods = [];
 
 function getCustomFoods() {
-  return sharedFoods;
+    return sharedFoods;
 }
 
 function getAllFoods() {
-  return sharedFoods;
+    return sharedFoods;
 }
 
-// Keep the staff page updated with Firestore changes
+// Listen for menu changes from Firestore
 subscribeToMenu(function(updatedFoods) {
-  sharedFoods = updatedFoods;
-  displayStock();
+    sharedFoods = updatedFoods;
+    displayStock();
 });
-
-
-
 
 function displayStock() {
     const container = document.getElementById("stock");
@@ -781,89 +326,75 @@ function displayStock() {
     displayCustomFoods();
 }
 
-
-
-
-
-
 async function saveFood(event) {
-  event.preventDefault();
+    event.preventDefault();
 
-  const id = document.getElementById("foodId").value;
-  const name = document.getElementById("foodName").value.trim();
-  const price = Number(document.getElementById("foodPrice").value);
-  const category = document.getElementById("foodCategory").value;
-  const emoji = document.getElementById("foodEmoji").value.trim();
-  const description = document.getElementById("foodDescription").value.trim();
-  const image = document.getElementById("foodImage").value.trim();
+    const id = document.getElementById("foodId").value;
+    const name = document.getElementById("foodName").value.trim();
+    const price = Number(document.getElementById("foodPrice").value);
+    const category = document.getElementById("foodCategory").value;
+    const emoji = document.getElementById("foodEmoji").value.trim();
+    const description = document.getElementById("foodDescription").value.trim();
+    const image = document.getElementById("foodImage").value.trim();
 
-  if (!name || !emoji || !description || !Number.isFinite(price) || price <= 0) {
-    alert("Please enter valid details for every field.");
-    return;
-  }
+    if (!name || !emoji || !description || !Number.isFinite(price) || price <= 0) {
+        alert("Please enter valid details for every field.");
+        return;
+    }
 
-  try {
-    await saveMenuItem({
-      id: id || undefined,
-      name,
-      price,
-      category,
-      emoji,
-      description,
-      image,
-      available: true
-    });
+    try {
+        await saveMenuItem({
+            id: id || undefined,
+            name,
+            price,
+            category,
+            emoji,
+            description,
+            image,
+            available: true
+        });
 
-    resetFoodForm();
-    alert(id ? "Menu item updated!" : "Menu item added!");
-  } catch (error) {
-    console.error(error);
-    alert("Could not save the food item. Please try again.");
-  }
+        resetFoodForm();
+        alert(id ? "Menu item updated!" : "Menu item added!");
+    } catch (error) {
+        console.error(error);
+        alert("Could not save the food item. Please try again.");
+    }
 }
-
-
-
 
 function editFood(id) {
-  const food = getCustomFoods().find(
-    item => String(item.id) === String(id)
-  );
+    const food = getCustomFoods().find(
+        item => String(item.id) === String(id)
+    );
 
-  if (!food) return;
+    if (!food) return;
 
-  document.getElementById("foodId").value = food.id;
-  document.getElementById("foodName").value = food.name;
-  document.getElementById("foodPrice").value = food.price;
-  document.getElementById("foodCategory").value = food.category;
-  document.getElementById("foodEmoji").value = food.emoji;
-  document.getElementById("foodDescription").value = food.description;
-  document.getElementById("foodImage").value = food.image || "";
-  document.getElementById("foodSubmitBtn").textContent = "Save Changes";
+    document.getElementById("foodId").value = food.id;
+    document.getElementById("foodName").value = food.name;
+    document.getElementById("foodPrice").value = food.price;
+    document.getElementById("foodCategory").value = food.category;
+    document.getElementById("foodEmoji").value = food.emoji;
+    document.getElementById("foodDescription").value = food.description;
+    document.getElementById("foodImage").value = food.image || "";
+    document.getElementById("foodSubmitBtn").textContent = "Save Changes";
 
-  document.getElementById("foodForm").scrollIntoView({
-    behavior: "smooth",
-    block: "center"
-  });
+    document.getElementById("foodForm").scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
 }
-
-
-
 
 async function deleteFood(id) {
-  if (!confirm("Delete this menu item?")) return;
+    if (!confirm("Delete this menu item?")) return;
 
-  try {
-    await deleteMenuItem(id);
-    alert("Menu item deleted!");
-  } catch (error) {
-    console.error(error);
-    alert("Could not delete the food item.");
-  }
+    try {
+        await deleteMenuItem(id);
+        alert("Menu item deleted!");
+    } catch (error) {
+        console.error(error);
+        alert("Could not delete the food item.");
+    }
 }
-
-
-
 
 function displayCustomFoods() {
     const container = document.getElementById("customFoods");
@@ -906,60 +437,32 @@ function displayCustomFoods() {
     }).join("");
 }
 
-
-
-
-
 function resetFoodForm() {
-   document.getElementById("foodForm").reset();
-   document.getElementById("foodImage").value = "";
-   document.getElementById("foodId").value = "";
-   document.getElementById("foodSubmitBtn").textContent = "Add Food";
+    document.getElementById("foodForm").reset();
+    document.getElementById("foodImage").value = "";
+    document.getElementById("foodId").value = "";
+    document.getElementById("foodSubmitBtn").textContent = "Add Food";
 }
-
-
-
-
 
 async function toggleStock(id) {
-  const food = getCustomFoods().find(
-    item => String(item.id) === String(id)
-  );
+    const food = getCustomFoods().find(
+        item => String(item.id) === String(id)
+    );
 
-  if (!food) return;
+    if (!food) return;
 
-  try {
-    await setMenuAvailability(id, food.available === false);
-  } catch (error) {
-    console.error(error);
-    alert("Could not update food availability.");
-  }
+    try {
+        await setMenuAvailability(id, food.available === false);
+    } catch (error) {
+        console.error(error);
+        alert("Could not update food availability.");
+    }
 }
 
-
-
-
-if (
-   localStorage.getItem(
-       "staffLoggedIn"
-   ) === "true"
-) {
-
-
-   showDashboard();
-
-
+if (localStorage.getItem("staffLoggedIn") === "true") {
+    showDashboard();
 }
-
-
 </script>
-
-
-<script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore-compat.js"></script>
-
-
-
 
 </body>
 </html>
