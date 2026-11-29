@@ -139,7 +139,17 @@ header {
     box-shadow:
         0 6px 15px rgba(255, 159, 28, .25);
 }
+/* Staff navigation button */
+.nav-links a:last-child {
+    background: var(--blue);
+    color: white;
+    box-shadow: 0 6px 15px rgba(74, 163, 223, .25);
+}
 
+.nav-links a:last-child:hover {
+    background: #328bc9;
+    color: white;
+}
 
 /* ================================
    CONTAINER
