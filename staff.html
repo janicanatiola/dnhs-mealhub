@@ -132,6 +132,13 @@
                         type="text"
                         placeholder="e.g. siomai-rice.png"
                     >
+                    <label>
+                    <input
+                        id="foodFeatured"
+                        type="checkbox"
+                    >
+                    Feature this food on Homepage (Popular Today)
+                    </label>
 
                     <button
                         type="submit"
@@ -341,6 +348,7 @@ async function saveFood(event) {
     const emoji = document.getElementById("foodEmoji").value.trim();
     const description = document.getElementById("foodDescription").value.trim();
     const image = document.getElementById("foodImage").value.trim();
+    const featured = document.getElementById("foodFeatured").checked;
 
     if (!name || !emoji || !description || !Number.isFinite(price) || price <= 0) {
         alert("Please enter valid details for every field.");
@@ -355,8 +363,9 @@ async function saveFood(event) {
             category,
             emoji,
             description,
-            image,
-            available: true
+           image,
+           featured,
+           available: true
         });
 
         resetFoodForm();
