@@ -193,19 +193,19 @@
 <script>
 
 
-const foods = [];
 
-
-
-
-function getCustomFoods() {
-   return JSON.parse(localStorage.getItem("customFoods")) || [];
-}
-
+let sharedFoods = [];
 
 function getAllFoods() {
-   return foods.concat(getCustomFoods());
+  return sharedFoods;
 }
+
+// Listen for menu changes from Firestore
+subscribeToMenu(function(updatedFoods) {
+  sharedFoods = updatedFoods;
+  displayFoods();
+});
+
 
 
 
@@ -266,7 +266,7 @@ function displayFoods() {
            .toLowerCase();
 
 
-   const stock = getStock();
+   
 
 
 
@@ -331,8 +331,7 @@ function displayFoods() {
        filtered.map(food => {
 
 
-           const available =
-               stock[food.id] !== false;
+           const available = food.available !== false;
 
 
 
@@ -406,7 +405,7 @@ function displayFoods() {
                                        ? ""
                                        : "disabled"
                                }
-                               onclick="addToCart(${food.id})"
+                               onclick="addToCart('${food.id}')"
                            >
 
 
@@ -449,7 +448,9 @@ function addToCart(id) {
        ) || [];
 
 
-
+<script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore-compat.js"></script>
+<script src="firebase.js"></script>
 
    const food =
        getAllFoods().find(
